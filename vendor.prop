@@ -140,6 +140,8 @@ ro.vendor.audio.soundtrigger.hist.duration=1500
 ro.vendor.extension_library=libqti-perfd-client.so
 
 # Radio
+# Default every SIM slot to LTE/WCDMA/GSM (9) instead of the platform default of WCDMA (3G).
+ro.telephony.default_network=9,9
 DEVICE_PROVISIONED=1
 ril.subscription.types=NV,RUIM
 rild.libpath=/vendor/lib64/libril-qc-hal-qmi.so

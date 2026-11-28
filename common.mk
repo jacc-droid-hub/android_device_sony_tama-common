@@ -14,6 +14,9 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/updatable_apex.mk)
 # Get non-open-source specific aspects
 $(call inherit-product-if-exists, vendor/sony/tama-common/tama-common-vendor.mk)
 
+# XperiaParts (hardware/sony/XperiaParts); each device declares its nodes in vendor.prop
+$(call inherit-product, hardware/sony/XperiaParts/xperiaparts.mk)
+
 # Setup dalvik vm configs
 $(call inherit-product, frameworks/native/build/phone-xhdpi-4096-dalvik-heap.mk)
 
