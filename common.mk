@@ -17,6 +17,14 @@ $(call inherit-product-if-exists, vendor/sony/tama-common/tama-common-vendor.mk)
 # XperiaParts (hardware/sony/XperiaParts); each device declares its nodes in vendor.prop
 $(call inherit-product, hardware/sony/XperiaParts/xperiaparts.mk)
 
+# Modem switcher: ModemConfig (hardware/sony/SonyOpenTelephony) picks the MCFG profile for the SIM
+# from /vendor/modemconf and sony-modem-switcher applies it. Unknown SIMs use IR.51/IR.92 VoLTE.
+PRODUCT_PACKAGES += \
+    ModemConfig
+
+PRODUCT_COPY_FILES += \
+    $(shell find $(LOCAL_PATH)/modem-config -type f -printf '%p:$(TARGET_COPY_OUT_VENDOR)/modemconf/%P\n')
+
 # Setup dalvik vm configs
 $(call inherit-product, frameworks/native/build/phone-xhdpi-4096-dalvik-heap.mk)
 

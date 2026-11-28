@@ -14,3 +14,8 @@ attribute hal_secd_server;
 attribute hal_somc_thermal;
 attribute hal_somc_thermal_client;
 attribute hal_somc_thermal_server;
+
+# Sony modem switcher HAL
+attribute hal_modemswitcher;
+attribute hal_modemswitcher_client;
+attribute hal_modemswitcher_server;

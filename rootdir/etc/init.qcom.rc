@@ -1764,3 +1764,10 @@ service kobjeventd /vendor/bin/hw/kobjeventd
     user system
     group system
     class main
+
+# Sony modem switcher: ModemConfig sets the vendor prop, the switcher watches persist.somc.cust.*
+on property:persist.vendor.somc.cust.modem0=*
+    setprop persist.somc.cust.modem0 ${persist.vendor.somc.cust.modem0}
+
+on property:persist.vendor.somc.cust.modem1=*
+    setprop persist.somc.cust.modem1 ${persist.vendor.somc.cust.modem1}
