@@ -1,0 +1,3 @@
+# Harmless probes that only add log noise
+dontaudit ueventd self:capability sys_nice;
+dontaudit system_server demo_prop:file read;

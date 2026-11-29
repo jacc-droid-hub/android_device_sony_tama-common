@@ -1,1 +1,4 @@
 /system/bin/cacaoserver		u:object_r:cacaoserver_exec:s0
+
+# Qualcomm DPM wrapper socket (dpmd.rc); the type is in the legacy platform policy, the label is missing
+/dev/socket/dpmwrapper		u:object_r:dpmwrapper_socket:s0
