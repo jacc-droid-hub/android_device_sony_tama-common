@@ -1,0 +1,4 @@
+
+# XperiaParts: show which modem config is selected and active
+get_prop(system_app, cust_system_prop)
+get_prop(system_app, sony_modemswitcher_prop)

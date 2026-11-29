@@ -84,3 +84,6 @@
 # Sony modem switcher
 /(vendor|system/vendor)/bin/sony-modem-switcher    u:object_r:modem-switcher_exec:s0
 /(vendor|system/vendor)/bin/hw/vendor\.somc\.hardware\.modemswitcher@1\.0-service               u:object_r:hal_modemswitcher_default_exec:s0
+
+# Modem config folders, readable by XperiaParts to list what can be forced
+/(vendor|system/vendor)/modemconf(/.*)?		u:object_r:vendor_configs_file:s0

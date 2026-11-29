@@ -1725,10 +1725,25 @@ service kobjeventd /vendor/bin/hw/kobjeventd
     group system
     class main
 
-# Sony modem switcher: ModemConfig sets persist.vendor.somc.cust.modemX, the switcher (patched in
-# extract-files.sh, as in LineageOS 19.1) reads persist.vendor.somc.simX
-on property:persist.vendor.somc.cust.modem0=*
+# Sony modem switcher: ModemConfig sets persist.vendor.somc.cust.modemX from the SIM, the switcher
+# (patched in extract-files.sh, as in LineageOS 19.1) reads persist.vendor.somc.simX at boot.
+# XperiaParts can force a config instead: persist.sys.xperiaparts.modemX_mode=forced with the SIM
+# config id in persist.sys.xperiaparts.modemX_id (system props, since it can't set vendor ones);
+# "auto" (the default) follows ModemConfig.
+on property:persist.vendor.somc.cust.modem0=* && property:persist.sys.xperiaparts.modem0_mode=auto
     setprop persist.vendor.somc.sim0 ${persist.vendor.somc.cust.modem0}
 
-on property:persist.vendor.somc.cust.modem1=*
+on property:persist.sys.xperiaparts.modem0_mode=auto
+    setprop persist.vendor.somc.sim0 ${persist.vendor.somc.cust.modem0}
+
+on property:persist.sys.xperiaparts.modem0_mode=forced && property:persist.sys.xperiaparts.modem0_id=*
+    setprop persist.vendor.somc.sim0 ${persist.sys.xperiaparts.modem0_id}
+
+on property:persist.vendor.somc.cust.modem1=* && property:persist.sys.xperiaparts.modem1_mode=auto
     setprop persist.vendor.somc.sim1 ${persist.vendor.somc.cust.modem1}
+
+on property:persist.sys.xperiaparts.modem1_mode=auto
+    setprop persist.vendor.somc.sim1 ${persist.vendor.somc.cust.modem1}
+
+on property:persist.sys.xperiaparts.modem1_mode=forced && property:persist.sys.xperiaparts.modem1_id=*
+    setprop persist.vendor.somc.sim1 ${persist.sys.xperiaparts.modem1_id}

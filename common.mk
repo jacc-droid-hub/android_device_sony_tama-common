@@ -432,3 +432,8 @@ PRODUCT_BOOT_JARS += \
 PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
     ro.surface_flinger.force_hwc_copy_for_virtual_displays=true \
     ro.surface_flinger.max_virtual_display_dimension=4096
+
+# XperiaParts modem override: follow ModemConfig until a config is forced (see init.qcom.rc)
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
+    persist.sys.xperiaparts.modem0_mode=auto \
+    persist.sys.xperiaparts.modem1_mode=auto
