@@ -1,0 +1,48 @@
+# Sony's cacao camera service (/system/bin/cacaoserver), which the stock camera app uses.
+# Follows the stock 52.1.A.3.137 platform policy (device/somc/sepolicy/private/cacaoserver.te).
+type cacaoserver, domain, coredomain;
+type cacaoserver_exec, system_file_type, exec_type, file_type;
+type cacaoserver_service, service_manager_type;
+
+init_daemon_domain(cacaoserver)
+
+binder_use(cacaoserver)
+binder_service(cacaoserver)
+binder_call(cacaoserver, appdomain)
+binder_call(cacaoserver, binderservicedomain)
+hwbinder_use(cacaoserver)
+get_prop(cacaoserver, hwservicemanager_prop)
+
+add_service(cacaoserver, cacaoserver_service)
+
+hal_client_domain(cacaoserver, hal_allocator)
+hal_client_domain(cacaoserver, hal_camera)
+hal_client_domain(cacaoserver, hal_graphics_allocator)
+hal_client_domain(cacaoserver, hal_omx)
+
+allow cacaoserver {
+    appops_service
+    audioserver_service
+    batterystats_service
+    cameraproxy_service
+    mediametrics_service
+    mediaserver_service
+    permission_service
+    processinfo_service
+    scheduling_policy_service
+    surfaceflinger_service
+}:service_manager find;
+
+allow cacaoserver {
+    hal_camera_hwservice
+    hal_graphics_mapper_hwservice
+    hidl_token_hwservice
+}:hwservice_manager find;
+
+allow cacaoserver ion_device:chr_file r_file_perms;
+
+# android.hardware.graphics.mapper@2.0-impl.so
+allow cacaoserver same_process_hal_file:file { execute r_file_perms };
+
+# The camera app runs as platform_app here (stock: priv_app)
+allow { platform_app priv_app } cacaoserver_service:service_manager find;
