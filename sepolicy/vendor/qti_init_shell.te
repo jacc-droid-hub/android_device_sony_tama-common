@@ -1,0 +1,3 @@
+# init.qcom.post_boot.sh sets the LEDs' secure_mode permissions
+allow qti_init_shell { sysfs sysfs_leds }:file setattr;
+dontaudit qti_init_shell self:capability dac_override;

@@ -491,10 +491,6 @@ on post-fs-data
     chown system system /sys/devices/platform/msm_sdcc.3/polling
     chown system system /sys/devices/platform/msm_sdcc.4/polling
 
-    # Create the symlink to qcn wpa_supplicant folder for ar6000 wpa_supplicant
-    mkdir /data/system 0775 system system
-    #symlink /data/misc/wifi/wpa_supplicant /data/system/wpa_supplicant
-
     # Create directories for Location services
     mkdir /data/vendor/location 0770 gps gps
     mkdir /data/vendor/location/mq 0770 gps gps
@@ -571,26 +567,6 @@ on post-fs-data
     # Create dir for TUI
     mkdir /data/vendor/tui 0700 system drmrpc
 
-    # idd
-    # We expect that vold has already started and would not unmount the partitions again.
-    mkdir /mnt/idd 0751 oem_2987 oem_2987
-    mkdir /mnt/rca 0750 oem_2987 oem_2987
-    mount_all /vendor/etc/idd.fstab
-    chown oem_2987 oem_2987 /mnt/idd
-    chmod 0751 /mnt/idd
-    rmdir /mnt/idd/lost+found
-    chown oem_2987 oem_2987 /mnt/rca
-    chmod 0750 /mnt/rca
-    rmdir /mnt/rca/lost+found
-    
-    mkdir /mnt/idd/lost+found 0770 root root
-    mkdir /mnt/idd/output 0755 oem_2987 oem_2987
-    mkdir /mnt/idd/socket 0711 oem_2987 oem_2987
-    mkdir /mnt/idd/startup-prober 0700 root root
-    
-    restorecon_recursive --force /mnt/idd
-    mkdir /mnt/rca/plugins 0750 oem_2987 oem_2987
-    restorecon_recursive --force /mnt/rca
 
     # Charger
     # power_supply sysfs
@@ -885,10 +861,7 @@ on property:vendor.media.target.version=*
 
 on property:sys.user.0.ce_available=true
     # Remounting partitions here just in case vold restarts
-    mount_all /vendor/etc/idd.fstab
     mount_all /vendor/etc/qns.fstab
-    # Setting property to inform that partitions are mounted
-    setprop vendor.idd.partitions_ready 1
 
 on property:ro.boot.verifiedbootstate=orange
     setprop persist.sys.usb.config adb
@@ -1230,12 +1203,6 @@ service qcom-post-boot /vendor/bin/init.qcom.post_boot.sh
     disabled
     oneshot
 
-service qti-testscripts /system/bin/sh /system/etc/init.qcom.testscripts.sh
-    class late_start
-    user root
-    disabled
-    oneshot
-
 service wifi-sdio-on /vendor/bin/init.qcom.sdio.sh
     class late_start
     group wifi inet
@@ -1250,7 +1217,6 @@ service wifi-crda /vendor/bin/init.crda.sh
 
 on property:sys.boot_completed=1
     start qcom-post-boot
-    start qti-testscripts
 
 on property:ro.vendor.ril.mbn_copy_completed=1
     write /data/vendor/radio/copy_complete 1
@@ -1620,12 +1586,6 @@ service vendor.ims_rtp_daemon /vendor/bin/ims_rtp_daemon
 
 on property:vendor.ims.DATA_DAEMON_STATUS=1
     restart vendor.ims_rtp_daemon
-
-service iddd /vendor/bin/iddd
-    class core
-    user oem_2987
-    group oem_2987 log inet oem_2993
-    writepid /dev/cpuset/system-background/tasks
 
 # SONY: TrimArea Daemon
 # Last 2 args: start block(blk size 128k), number of blocks(partitionsize(kb)/128(kb))

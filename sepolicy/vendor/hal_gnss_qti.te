@@ -1,0 +1,4 @@
+# Location HAL keeps its data in /data/vendor/location and reads the OEM partition
+allow hal_gnss_qti location_data_file:dir create_dir_perms;
+allow hal_gnss_qti location_data_file:file create_file_perms;
+allow hal_gnss_qti oemfs:dir search;

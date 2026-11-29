@@ -5,3 +5,5 @@ init_daemon_domain(wvkbd)
 
 get_prop(wvkbd, hwservicemanager_prop)
 get_prop(wvkbd, vendor_tee_listener_prop)
+
+allow wvkbd ion_device:chr_file r_file_perms;

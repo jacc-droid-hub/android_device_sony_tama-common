@@ -13,3 +13,6 @@ allow hal_nfc_default hal_secure_element_hwservice:hwservice_manager find;
 
 # Allow hal_nfc_default to read nfc props
 get_prop(hal_nfc_default, vendor_nfc_prop)
+
+# ro.nfc.port
+get_prop(hal_nfc_default, sony_prop)

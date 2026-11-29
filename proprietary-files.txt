@@ -457,19 +457,19 @@ vendor/firmware/a630_zap.mdt
 vendor/lib64/hw/vulkan.sdm845.so
 vendor/lib/hw/vulkan.sdm845.so
 
-# IDD
-vendor/bin/hw/vendor.semc.system.idd@1.0-service
-vendor/bin/iddd
-vendor/etc/idd.conf
-vendor/etc/iddd.conf
-vendor/etc/init/vendor.semc.system.idd@1.0-service.rc
-vendor/etc/security/idd_config.pem
-vendor/etc/security/idd_report.pem
-vendor/lib64/libidd.so
+# IDD (Sony usage/crash data collector): daemon, HAL, rc and certs dropped; libidd replaced by a no-op stub (libidd/)
+#vendor/bin/hw/vendor.semc.system.idd@1.0-service
+#vendor/bin/iddd
+#vendor/etc/idd.conf
+#vendor/etc/iddd.conf
+#vendor/etc/init/vendor.semc.system.idd@1.0-service.rc
+#vendor/etc/security/idd_config.pem
+#vendor/etc/security/idd_report.pem
+#vendor/lib64/libidd.so
 vendor/lib64/libprotobuf-c-idd.so
-vendor/lib64/vendor.semc.system.idd@1.0.so
-vendor/lib/libidd.so
-vendor/lib/vendor.semc.system.idd@1.0.so
+#vendor/lib64/vendor.semc.system.idd@1.0.so
+#vendor/lib/libidd.so
+#vendor/lib/vendor.semc.system.idd@1.0.so
 
 # IMS
 -product/app/uceShimService/uceShimService.apk

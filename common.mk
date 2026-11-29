@@ -176,7 +176,6 @@ PRODUCT_PACKAGES += \
 # Common init scripts
 PRODUCT_PACKAGES += \
     fstab.qcom \
-    idd.fstab \
     init.class_main.sh \
     init.msm.usb.configfs.rc \
     init.qcom.early_boot.sh \
@@ -339,6 +338,10 @@ PRODUCT_COPY_FILES += \
 # Sensors
 PRODUCT_PACKAGES += \
     libsensorndkbridge
+
+# No-op libidd for blobs that link Sony's IDD client (see libidd/idd.c)
+PRODUCT_PACKAGES += \
+    libidd
 
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \

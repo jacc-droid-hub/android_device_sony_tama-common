@@ -47,3 +47,7 @@ set_prop(modem-switcher, sony_modemswitcher_prop)
 
 # Allow modem-switcher to set cust_system_prop
 set_prop(modem-switcher, cust_system_prop)
+
+# persist.radio.multisim.config, and ro.semc.version.* to tell the software version
+get_prop(modem-switcher, exported3_radio_prop)
+get_prop(modem-switcher, sony_prop)

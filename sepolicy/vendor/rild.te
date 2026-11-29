@@ -7,3 +7,6 @@ add_hwservice(rild, hal_somc_radio_hwservice)
 binder_call(rild, hal_secd_default)
 
 get_prop(rild, sony_prop)
+
+# Sony's RIL extensions talk to the TA daemon
+unix_socket_connect(rild, tad, tad)
