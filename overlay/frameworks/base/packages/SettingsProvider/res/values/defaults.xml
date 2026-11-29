@@ -17,6 +17,16 @@
  */
 -->
 <resources>
-    <!-- Set the automatic brightness mode on by default -->
-    <bool name="def_screen_brightness_automatic_mode">true</bool>
+
+    <!-- Automatic brightness off by default (it's too dim and jumps around) -->
+    <bool name="def_screen_brightness_automatic_mode">false</bool>
+
+    <!-- Default brightness: 22/255 puts the (perceptual) slider at 50% with
+         config_screenBrightnessSettingMinimum=1 and Maximum=255 -->
+    <integer name="def_screen_brightness">22</integer>
+
+    <!-- Faster animations by default: 0.5x window and transition animation scale -->
+    <fraction name="def_window_animation_scale">50%</fraction>
+    <fraction name="def_window_transition_scale">50%</fraction>
+
 </resources>
