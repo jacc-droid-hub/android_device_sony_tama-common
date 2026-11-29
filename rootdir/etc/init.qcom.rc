@@ -1765,9 +1765,10 @@ service kobjeventd /vendor/bin/hw/kobjeventd
     group system
     class main
 
-# Sony modem switcher: ModemConfig sets the vendor prop, the switcher watches persist.somc.cust.*
+# Sony modem switcher: ModemConfig sets persist.vendor.somc.cust.modemX, the switcher (patched in
+# extract-files.sh, as in LineageOS 19.1) reads persist.vendor.somc.simX
 on property:persist.vendor.somc.cust.modem0=*
-    setprop persist.somc.cust.modem0 ${persist.vendor.somc.cust.modem0}
+    setprop persist.vendor.somc.sim0 ${persist.vendor.somc.cust.modem0}
 
 on property:persist.vendor.somc.cust.modem1=*
-    setprop persist.somc.cust.modem1 ${persist.vendor.somc.cust.modem1}
+    setprop persist.vendor.somc.sim1 ${persist.vendor.somc.cust.modem1}

@@ -6,6 +6,9 @@ set_prop(vendor_init, vendor_bt_a2dp_prop)
 set_prop(vendor_init, vendor_camera_sensor_prop)
 set_prop(vendor_init, vendor_dpm_feature_prop)
 
+# Copy ModemConfig's selection to the modem switcher's props
+set_prop(vendor_init, cust_system_prop)
+
 allow vendor_init sony_camera_device:chr_file setattr;
 
 # Allow init to run restorecon on the TA block device
