@@ -24,6 +24,10 @@ void vendor_load_properties() {
         return;
     }
 
+    // The build uses the H8324 fingerprint; report the real variant (H8314, H8324, ...)
+    // as the device and product name.
+    sony_set_variant_device_name();
+
     // ro.sony.variant, and "<marketing name> (<variant>)" as the model.
     sony_load_variant_properties();
 }

@@ -24,3 +24,7 @@ std::string sony_read_variant();
 // Call from vendor_load_properties(): sets ro.sony.variant and appends the variant to the
 // marketing name in ro.product.*model ("Xperia XZ2 Compact (H8314)"). No-op without a variant.
 void sony_load_variant_properties();
+
+// For devices whose build uses a stock fingerprint: ro.product.*device and *name become the
+// variant, so an H8314 doesn't claim to be the H8324 the fingerprint came from.
+void sony_set_variant_device_name();

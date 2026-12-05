@@ -136,3 +136,14 @@ void sony_load_variant_properties() {
         set_prop("ro.product." + source + "model", name, false);
     }
 }
+
+void sony_set_variant_device_name() {
+    std::string variant = sony_read_variant();
+    if (variant.empty()) return;
+
+    // Only props the build already set: these are what a stock fingerprint has (e.g. H8314).
+    for (const auto& source : kProductPropSources) {
+        set_prop("ro.product." + source + "device", variant, false);
+        set_prop("ro.product." + source + "name", variant, false);
+    }
+}
