@@ -183,6 +183,9 @@ on early-boot
     chmod 0775 /mnt/vendor/persist/data/pfm/licenses
 
 on boot
+    # Battery aging (Sony charge_service), unless XperiaParts forces a charge profile
+    start charge_service
+
     # NFC local data and storage
     mkdir /data/vendor/nfc 0770 nfc nfc
     mkdir /data/vendor/nfc/param 0770 nfc nfc
@@ -1747,3 +1750,11 @@ on property:persist.sys.xperiaparts.modem1_mode=auto
 
 on property:persist.sys.xperiaparts.modem1_mode=forced && property:persist.sys.xperiaparts.modem1_id=*
     setprop persist.vendor.somc.sim1 ${persist.sys.xperiaparts.modem1_id}
+
+# Sony charge_service: picks the FG battery profile as the battery ages (stock daemon)
+service charge_service /vendor/bin/charge_service
+    user system
+    # oem_2993: MiscTA, wakelock: /sys/power/wake_lock
+    group system root oem_2993 wakelock
+    writepid /dev/cpuset/system-background/tasks
+    disabled

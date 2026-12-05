@@ -167,3 +167,6 @@ persist.vendor.sensors.direct_channel=false
 # XperiaParts: the modem picks MCFG profiles (ModemConfig + Sony switcher), configs per SIM id here
 ro.vendor.xperiaparts.modem=mcfg
 ro.vendor.xperiaparts.modem.confdir=/vendor/modemconf
+
+# XperiaParts charge profile: Sony LRC charge limit
+ro.vendor.xperiaparts.lrc.dir=/sys/class/power_supply/battery

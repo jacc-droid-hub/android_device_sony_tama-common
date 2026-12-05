@@ -90,3 +90,6 @@
 
 # LTALabel mount point
 /lta-label                                                      u:object_r:rootfs:s0
+
+# Sony charge_service
+/(vendor|system/vendor)/bin/charge_service                      u:object_r:charge_service_exec:s0

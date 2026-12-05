@@ -1290,3 +1290,9 @@ lib64/libMiscTaWrapper.so:vendor/lib64/libMiscTaWrapper.so
 vendor/bin/hw/vendor.somc.hardware.modemswitcher@1.0-service
 vendor/etc/init/vendor.somc.hardware.modemswitcher@1.0-service.rc
 vendor/lib64/vendor.somc.hardware.modemswitcher@1.0.so
+
+# Battery aging (Sony charge_service): picks the FG profile as the battery ages; XperiaParts'
+# charge profile stops it while a profile is forced. From stock H8314 52.1.A.3.137 (not in the blob base).
+# Its IDD logging goes to the libidd stub.
+vendor/bin/charge_service
+vendor/lib64/libprotobuf-c-idd.so
