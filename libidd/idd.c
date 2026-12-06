@@ -17,7 +17,7 @@
 /*
  * No-op replacement for Sony's libidd, the client side of IDD (Sony's
  * usage/crash data collector). Stock blobs (libsomc_camerapal,
- * thermal-engine, fpc_fingerprint) link against it to report events; we ship
+ * thermal-engine, fpc_fingerprint, charge_service) link against it to report events; we ship
  * neither the iddd daemon nor its HAL.
  *
  * Behaviour matches stock libidd with the IDD HAL absent: idd_create()
@@ -38,6 +38,11 @@ void idd_destroy(idd_t** idd) {
     if (idd) {
         *idd = NULL;
     }
+}
+
+int idd_is_active(idd_t* idd) {
+    (void)idd;
+    return -1;
 }
 
 int idd_add_event(idd_t* idd, const char* package, const char* name,
