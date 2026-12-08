@@ -437,3 +437,13 @@ PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
     persist.sys.xperiaparts.modem0_mode=auto \
     persist.sys.xperiaparts.modem1_mode=auto
+
+# Stock Sony camera permissions (the apps and the cacao service come from each phone's
+# vendor/sony/<device>; with no camera apps installed these do nothing)
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/permissions/privapp-permissions-sony-camera.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/privapp-permissions-sony-camera.xml \
+    $(LOCAL_PATH)/configs/permissions/sony-camera-default-permissions.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/default-permissions/sony-camera-default-permissions.xml \
+    $(LOCAL_PATH)/configs/sysconfig/sony-camera-sysconfig.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/sysconfig/sony-camera-sysconfig.xml
+
+# Cromite webview on microG (WITH_GMS=true) builds; vendor/cromite decides, see its Android.mk
+$(call inherit-product-if-exists, vendor/cromite/config.mk)

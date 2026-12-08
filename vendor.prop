@@ -170,3 +170,10 @@ ro.vendor.xperiaparts.modem.confdir=/vendor/modemconf
 
 # XperiaParts charge profile: Sony LRC charge limit
 ro.vendor.xperiaparts.lrc.dir=/sys/class/power_supply/battery
+
+# XperiaParts charge profile: FG aging profiles 0 (4380 mV) .. 3 (4250 mV); apollo, akari and
+# akatsuki all have the same four (fg-gen3-batterydata-<device>-*-{4380,4340,4300,4250}mv)
+ro.vendor.xperiaparts.aging.node=/sys/class/power_supply/bms/batt_aging_level
+ro.vendor.xperiaparts.aging.min=3
+ro.vendor.xperiaparts.aging.max_mv=4380
+ro.vendor.xperiaparts.aging.min_mv=4250

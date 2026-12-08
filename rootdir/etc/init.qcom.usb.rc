@@ -839,7 +839,7 @@ on property:sys.usb.config=rndis,none && property:sys.usb.configfs=0
     write /sys/class/android_usb/android0/enable 0
     write /sys/class/android_usb/android0/iSerial ${ro.serialno}
     write /sys/class/android_usb/android0/idVendor 0FCE
-    write /sys/class/android_usb/android0/idProduct 71F9
+    write /sys/class/android_usb/android0/idProduct 7${ro.vendor.usb.pid_suffix}
     write /sys/class/android_usb/android0/f_rndis/wceis 1
     write /sys/class/android_usb/android0/functions rndis
     write /sys/class/android_usb/android0/enable 1
@@ -852,7 +852,7 @@ on property:sys.usb.config=rndis,none,adb && property:sys.usb.configfs=0
     write /sys/class/android_usb/android0/enable 0
     write /sys/class/android_usb/android0/iSerial ${ro.serialno}
     write /sys/class/android_usb/android0/idVendor 0FCE
-    write /sys/class/android_usb/android0/idProduct 81F9
+    write /sys/class/android_usb/android0/idProduct 8${ro.vendor.usb.pid_suffix}
     write /sys/class/android_usb/android0/f_rndis/wceis 1
     write /sys/class/android_usb/android0/functions rndis,adb
     write /sys/class/android_usb/android0/enable 1
@@ -1055,7 +1055,7 @@ on property:sys.usb.config=mtp && property:sys.usb.configfs=0
     write /sys/class/android_usb/android0/enable 0
     write /sys/class/android_usb/android0/iSerial ${ro.serialno}
     write /sys/class/android_usb/android0/idVendor 0FCE
-    write /sys/class/android_usb/android0/idProduct 01F9
+    write /sys/class/android_usb/android0/idProduct 0${ro.vendor.usb.pid_suffix}
     write /sys/class/android_usb/android0/functions mtp
     write /sys/class/android_usb/android0/enable 1
     setprop sys.usb.state ${sys.usb.config}
@@ -1064,7 +1064,7 @@ on property:sys.usb.config=mtp,adb && property:sys.usb.configfs=0
     write /sys/class/android_usb/android0/enable 0
     write /sys/class/android_usb/android0/iSerial ${ro.serialno}
     write /sys/class/android_usb/android0/idVendor 0FCE
-    write /sys/class/android_usb/android0/idProduct 51F9
+    write /sys/class/android_usb/android0/idProduct 5${ro.vendor.usb.pid_suffix}
     write /sys/class/android_usb/android0/functions mtp,adb
     write /sys/class/android_usb/android0/enable 1
     start adbd
@@ -1667,10 +1667,11 @@ on property:sys.usb.config=diag,adb,uac2,video && property:sys.usb.configfs=0
     start adbd
     setprop sys.usb.state ${sys.usb.config}
 
-# Sony USB IDs (as stock: vendor 0x0FCE, product = mode prefix + this device's suffix,
-# ro.usb.pid_suffix 1F9 for the XZ2C) for the everyday modes. This rc is parsed before AOSP's
-# init.usb.configfs.rc, so these run first and bind the gadget with Sony's IDs; AOSP's later
-# writes for the same mode then don't apply. Accessory/audio keep Google's AOA IDs.
+# Sony USB IDs (as stock: vendor 0x0FCE, product = mode prefix + the phone's suffix from
+# ro.vendor.usb.pid_suffix: apollo 1F9, akari 1FA, akatsuki 1FF) for the everyday modes.
+# This rc is parsed before AOSP's init.usb.configfs.rc, so these run first and bind the
+# gadget with Sony's IDs; AOSP's later writes for the same mode then don't apply.
+# Accessory/audio keep Google's AOA IDs.
 
 on property:sys.usb.ffs.ready=1 && property:sys.usb.config=adb && property:sys.usb.configfs=1
     write /config/usb_gadget/g1/configs/b.1/strings/0x409/configuration "adb"
@@ -1680,7 +1681,7 @@ on property:sys.usb.ffs.ready=1 && property:sys.usb.config=adb && property:sys.u
     rm /config/usb_gadget/g1/configs/b.1/f4
     rm /config/usb_gadget/g1/configs/b.1/f5
     write /config/usb_gadget/g1/idVendor 0x0FCE
-    write /config/usb_gadget/g1/idProduct 0x31F9
+    write /config/usb_gadget/g1/idProduct 0x3${ro.vendor.usb.pid_suffix}
     symlink /config/usb_gadget/g1/functions/ffs.adb /config/usb_gadget/g1/configs/b.1/f1
     write /config/usb_gadget/g1/UDC ${sys.usb.controller}
     setprop sys.usb.state ${sys.usb.config}
@@ -1695,7 +1696,7 @@ on property:sys.usb.config=mtp && property:sys.usb.configfs=1
     write /config/usb_gadget/g1/functions/mtp.gs0/os_desc/interface.MTP/compatible_id "MTP"
     write /config/usb_gadget/g1/os_desc/use 1
     write /config/usb_gadget/g1/idVendor 0x0FCE
-    write /config/usb_gadget/g1/idProduct 0x01F9
+    write /config/usb_gadget/g1/idProduct 0x0${ro.vendor.usb.pid_suffix}
     symlink /config/usb_gadget/g1/functions/mtp.gs0 /config/usb_gadget/g1/configs/b.1/f1
     write /config/usb_gadget/g1/UDC ${sys.usb.controller}
     setprop sys.usb.state ${sys.usb.config}
@@ -1710,7 +1711,7 @@ on property:sys.usb.ffs.ready=1 && property:sys.usb.config=mtp,adb && property:s
     write /config/usb_gadget/g1/functions/mtp.gs0/os_desc/interface.MTP/compatible_id "MTP"
     write /config/usb_gadget/g1/os_desc/use 1
     write /config/usb_gadget/g1/idVendor 0x0FCE
-    write /config/usb_gadget/g1/idProduct 0x51F9
+    write /config/usb_gadget/g1/idProduct 0x5${ro.vendor.usb.pid_suffix}
     symlink /config/usb_gadget/g1/functions/mtp.gs0 /config/usb_gadget/g1/configs/b.1/f1
     symlink /config/usb_gadget/g1/functions/ffs.adb /config/usb_gadget/g1/configs/b.1/f2
     write /config/usb_gadget/g1/UDC ${sys.usb.controller}
@@ -1724,7 +1725,7 @@ on property:sys.usb.config=midi && property:sys.usb.configfs=1
     rm /config/usb_gadget/g1/configs/b.1/f4
     rm /config/usb_gadget/g1/configs/b.1/f5
     write /config/usb_gadget/g1/idVendor 0x0FCE
-    write /config/usb_gadget/g1/idProduct 0xC1F9
+    write /config/usb_gadget/g1/idProduct 0xC${ro.vendor.usb.pid_suffix}
     symlink /config/usb_gadget/g1/functions/midi.gs5 /config/usb_gadget/g1/configs/b.1/f1
     write /config/usb_gadget/g1/UDC ${sys.usb.controller}
     setprop sys.usb.state ${sys.usb.config}
@@ -1737,7 +1738,7 @@ on property:sys.usb.ffs.ready=1 && property:sys.usb.config=midi,adb && property:
     rm /config/usb_gadget/g1/configs/b.1/f4
     rm /config/usb_gadget/g1/configs/b.1/f5
     write /config/usb_gadget/g1/idVendor 0x0FCE
-    write /config/usb_gadget/g1/idProduct 0xD1F9
+    write /config/usb_gadget/g1/idProduct 0xD${ro.vendor.usb.pid_suffix}
     symlink /config/usb_gadget/g1/functions/midi.gs5 /config/usb_gadget/g1/configs/b.1/f1
     symlink /config/usb_gadget/g1/functions/ffs.adb /config/usb_gadget/g1/configs/b.1/f2
     write /config/usb_gadget/g1/UDC ${sys.usb.controller}

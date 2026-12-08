@@ -318,4 +318,8 @@
 
     <!-- Enable 802.11ac for Wifi hotspot (SAP) -->
     <bool translatable="false" name="config_wifi_softap_ieee80211ac_supported">true</bool>
+
+    <!-- Default screen brightness setting, also used after a reset: 22 = 50% on the slider
+         (matches def_screen_brightness; with akatsuki's Minimum=2 it's a hair under 50%) -->
+    <integer name="config_screenBrightnessSettingDefault">22</integer>
 </resources>
