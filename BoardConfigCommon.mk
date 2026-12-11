@@ -97,6 +97,9 @@ TARGET_USES_MEDIA_EXTENSIONS := true
 # Charger Mode
 BOARD_CHARGER_ENABLE_SUSPEND := true
 
+# Crypto: FBE with ICE (fstab fileencryption=ice) on every tama phone
+TARGET_HW_DISK_ENCRYPTION := true
+
 # Dex
 ifeq ($(HOST_OS),linux)
   ifneq ($(TARGET_BUILD_VARIANT),eng)
