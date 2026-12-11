@@ -14,5 +14,4 @@ type vendor_cover_state_prop, property_type;
 
 # Sony modem switcher / ModemConfig
 type cust_debug_system_prop, property_type;
-type cust_system_prop, property_type;
 type sony_modemswitcher_prop, property_type;

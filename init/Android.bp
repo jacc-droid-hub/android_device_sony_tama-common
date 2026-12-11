@@ -19,8 +19,8 @@ cc_library_static {
     recovery_available: true,
     srcs: [
         "init_tama.cpp",
-        "sony_variant.cpp",
     ],
+    whole_static_libs: ["libsony_variant"],
     include_dirs: [
         "system/core/init",
     ],
