@@ -100,13 +100,12 @@ BOARD_CHARGER_ENABLE_SUSPEND := true
 # Crypto: FBE with ICE (fstab fileencryption=ice) on every tama phone
 TARGET_HW_DISK_ENCRYPTION := true
 
-# Dex
+# Dex: precompile everything, eng builds too, as on every Sony tree (faster first boot and app
+# start; yoshino's stock camera also crashes when it runs JIT/interpreted)
 ifeq ($(HOST_OS),linux)
-  ifneq ($(TARGET_BUILD_VARIANT),eng)
-    WITH_DEXPREOPT ?= true
-  endif
+  WITH_DEXPREOPT_BOOT_IMG_AND_SYSTEM_SERVER_ONLY := false
+  WITH_DEXPREOPT := true
 endif
-WITH_DEXPREOPT_BOOT_IMG_AND_SYSTEM_SERVER_ONLY ?= true
 
 # DRM
 TARGET_ENABLE_MEDIADRM_64 := true

@@ -322,4 +322,15 @@
     <!-- Default screen brightness setting, also used after a reset: 22 = 50% on the slider
          (matches def_screen_brightness; with akatsuki's Minimum=2 it's a hair under 50%) -->
     <integer name="config_screenBrightnessSettingDefault">22</integer>
+
+    <!-- IWLAN data service package name to bind to by default. If none is specified in an overlay, an
+         empty string is passed in -->
+    <string name="config_wlan_data_service_package">vendor.qti.iwlan</string>
+
+    <!-- IWLAN network service package name to bind to by default. If none is specified in an overlay, an
+         empty string is passed in -->
+    <string name="config_wlan_network_service_package">vendor.qti.iwlan</string>
+
+    <!-- Telephony qualified networks service package name to bind to by default. -->
+    <string name="config_qualified_networks_service_package">vendor.qti.iwlan</string>
 </resources>
