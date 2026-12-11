@@ -20,6 +20,26 @@ if [ ! -f "${HELPER}" ]; then
 fi
 source "${HELPER}"
 
+# Bytes of the file at an offset, as lowercase hex
+function hex_at() {
+    od -An -tx1 -v -j "$(( $2 ))" -N "$(( ${#3} / 2 ))" "$1" | tr -d ' \n'
+}
+
+# Raise the flashlight from Sony's 25 mA to 150 mA (total for both LEDs): chip_vr_torch_turnon
+# passes a fixed 25000 uA to chip_torch_set_current. Point its branch 2 bytes earlier and
+# replace the two no-op branches and the 25000 load with a 150000 load (the XDA
+# "low flashlight brightness fix" by S-trace). Patches nothing unless all the bytes match.
+function torch_150ma() {
+    local file="$1" branch="$2" old_branch="$3" new_branch="$4" load="$5" old_load="$6" new_load="$7"
+    if [ "$(hex_at "$file" "$branch" "$old_branch")" != "$old_branch" ] ||
+            [ "$(hex_at "$file" "$load" "$old_load")" != "$old_load" ]; then
+        echo "${file##*/}: not the expected libcameralight, flashlight left at 25 mA" >&2
+        return 0
+    fi
+    printf "$(sed 's/../\\x&/g' <<< "$new_branch")" | dd of="$file" bs=1 seek="$(( branch ))" conv=notrunc status=none
+    printf "$(sed 's/../\\x&/g' <<< "$new_load")" | dd of="$file" bs=1 seek="$(( load ))" conv=notrunc status=none
+}
+
 function blob_fixup() {
     case "${1}" in
     vendor/bin/sony-modem-switcher)
@@ -32,6 +52,12 @@ function blob_fixup() {
     vendor/etc/init/init.sony-modem-switcher.rc)
         sed -i "s/\/system\/bin\/sony-modem-switcher/\/vendor\/bin\/sony-modem-switcher/" "${2}"
         sed -i -r 's/persist\.somc\.cust\.modem(0|1)/persist.vendor.somc.sim\1/' "${2}"
+        ;;
+    vendor/lib/libcameralight.so)
+        torch_150ma "${2}" 0x64e2 36 35 0x6550 00e0ffe746f2a810 44f6f010c0f20200
+        ;;
+    vendor/lib64/libcameralight.so)
+        torch_150ma "${2}" 0x7330 e0 c0 0x73e8 020000140100001400358cd2 003e89d24000a0f21f2003d5
         ;;
     esac
 }
