@@ -180,3 +180,6 @@ ro.vendor.xperiaparts.aging.node=/sys/class/power_supply/bms/batt_aging_level
 ro.vendor.xperiaparts.aging.min=3
 ro.vendor.xperiaparts.aging.max_mv=4380
 ro.vendor.xperiaparts.aging.min_mv=4250
+
+# Pause NFC polling while the camera is open (CameraServiceProxy), as stock does on most Xperias
+ro.camera.notify_nfc=1
