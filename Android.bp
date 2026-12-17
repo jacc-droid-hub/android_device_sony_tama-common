@@ -1,6 +1,6 @@
 soong_namespace {
     imports: [
-        "device/sony/common",
+        "hardware/sony/XperiaModules",
         "hardware/qcom/bootctrl",
     ],
 }

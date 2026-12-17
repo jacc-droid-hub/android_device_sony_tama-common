@@ -14,8 +14,9 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/updatable_apex.mk)
 # Get non-open-source specific aspects
 $(call inherit-product-if-exists, vendor/sony/tama-common/tama-common-vendor.mk)
 
-# XperiaParts (hardware/sony/XperiaParts); each device declares its nodes in vendor.prop
-$(call inherit-product, hardware/sony/XperiaParts/xperiaparts.mk)
+# XperiaModules (hardware/sony/XperiaModules): XperiaParts, libidd, RemovePackages, call-recording
+# overlay; each device declares its XperiaParts nodes in vendor.prop
+$(call inherit-product, hardware/sony/XperiaModules/xperiamodules.mk)
 
 # Modem switcher: ModemConfig (hardware/sony/SonyOpenTelephony) picks the MCFG profile for the SIM
 # from /vendor/modemconf and sony-modem-switcher applies it. Unknown SIMs use IR.51/IR.92 VoLTE.
@@ -31,8 +32,7 @@ $(call inherit-product, frameworks/native/build/phone-xhdpi-4096-dalvik-heap.mk)
 # Overlays
 DEVICE_PACKAGE_OVERLAYS += \
     $(LOCAL_PATH)/overlay \
-    $(LOCAL_PATH)/overlay-lineage \
-    device/sony/common/overlay-lineage
+    $(LOCAL_PATH)/overlay-lineage
 
 PRODUCT_ENFORCE_RRO_TARGETS := *
 PRODUCT_ENFORCE_RRO_EXCLUDED_OVERLAYS += \
@@ -345,18 +345,9 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     libsensorndkbridge
 
-# No-op libidd for blobs that link Sony's IDD client (device/sony/common/libidd)
-PRODUCT_PACKAGES += \
-    libidd
-
-# Remove unwanted packages (AOSP Camera2: Sony's camera is the camera app)
-PRODUCT_PACKAGES += \
-    RemovePackages
-
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
-    $(LOCAL_PATH) \
-    device/sony/common
+    $(LOCAL_PATH)
 
 # Telephony
 PRODUCT_PACKAGES += \
