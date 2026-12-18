@@ -1,0 +1,2 @@
+# Sony SomcHook client in telephony
+allow radio hal_somc_radio_hwservice:hwservice_manager find;
