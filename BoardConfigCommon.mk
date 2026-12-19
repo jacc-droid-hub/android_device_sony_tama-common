@@ -181,6 +181,7 @@ BOARD_PLAT_PRIVATE_SEPOLICY_DIR += $(COMMON_PATH)/sepolicy/private
 BOARD_PLAT_PUBLIC_SEPOLICY_DIR += $(COMMON_PATH)/sepolicy/public
 BOARD_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/vendor
 BOARD_SEPOLICY_DIRS += hardware/sony/XperiaModules/sepolicy/vendor
+BOARD_PLAT_PRIVATE_SEPOLICY_DIR += hardware/sony/XperiaModules/sepolicy/private
 
 # Treble
 BOARD_VNDK_VERSION := current
