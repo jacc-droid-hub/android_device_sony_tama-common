@@ -1,2 +1,5 @@
 # Sony SomcHook client in telephony
 allow radio hal_somc_radio_hwservice:hwservice_manager find;
+
+# Sony SIM detect in telephony: kernel sim_detect switch uevents
+allow radio self:netlink_kobject_uevent_socket { create setopt bind read };
