@@ -310,6 +310,14 @@
     <!-- Is the notification LED intrusive? Used to decide if there should be a disable option -->
     <bool name="config_intrusiveNotificationLed">true</bool>
 
+    <!-- Sony's stock LED timing and colours (framework-res, XZ2 Compact 52.1.A.3.137): short blinks with long
+         pauses, and an orange "medium" battery colour. White, red and green are AOSP's. -->
+    <integer name="config_defaultNotificationLedOn">100</integer>
+    <integer name="config_defaultNotificationLedOff">6000</integer>
+    <integer name="config_notificationsBatteryLedOn">100</integer>
+    <integer name="config_notificationsBatteryLedOff">6000</integer>
+    <integer name="config_notificationsBatteryMediumARGB">0xFFFF3000</integer>
+
     <!-- Enable ACS (auto channel selection) for Wifi hotspot (SAP) -->
     <bool translatable="false" name="config_wifi_softap_acs_supported">true</bool>
 
