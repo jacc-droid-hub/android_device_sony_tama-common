@@ -1717,7 +1717,18 @@ service kobjeventd /vendor/bin/hw/kobjeventd
 # (patched in extract-files.sh, as in LineageOS 19.1) reads persist.vendor.somc.simX at boot.
 # XperiaParts can force a config instead: persist.sys.xperiaparts.modemX_mode=forced with the SIM
 # config id in persist.sys.xperiaparts.modemX_id (system props, since it can't set vendor ones);
-# "auto" (the default) follows ModemConfig.
+# "auto" (the default) follows ModemConfig, "keep" (slot 0) keeps the loaded config.
+# The selection survives a data wipe: keep a copy on persist, and put it back (if the wipe emptied
+# the property) before the switcher's start on boot. Persistent properties are loaded by then.
+on post-fs
+    mkdir /mnt/vendor/persist/modem_profile 0770 root system
+
+on early-boot
+    exec u:r:qti_init_shell:s0 -- /vendor/bin/init.sony.modem_profile.sh
+
+on property:persist.vendor.somc.sim0=*
+    write /mnt/vendor/persist/modem_profile/sim0 ${persist.vendor.somc.sim0}
+
 on property:persist.vendor.somc.cust.modem0=* && property:persist.sys.xperiaparts.modem0_mode=auto
     setprop persist.vendor.somc.sim0 ${persist.vendor.somc.cust.modem0}
 
@@ -1726,6 +1737,22 @@ on property:persist.sys.xperiaparts.modem0_mode=auto
 
 on property:persist.sys.xperiaparts.modem0_mode=forced && property:persist.sys.xperiaparts.modem0_id=*
     setprop persist.vendor.somc.sim0 ${persist.sys.xperiaparts.modem0_id}
+
+# The switcher runs again whenever persist.vendor.somc.simX changes and then names the profile
+# staged for the next boot, so keep what its first run of this boot loaded for XperiaParts. It
+# sets executed=1 on every run, which fires the trigger each time: modem_snapshot makes it once.
+on early-boot
+    setprop vendor.xperiaparts.modem_snapshot 0
+
+on property:sony.modemswitcher.executed=1 && property:vendor.xperiaparts.modem_snapshot=0
+    setprop vendor.xperiaparts.modem_loaded_0 ${sony.modemswitcher.modem_name_0}
+    setprop vendor.xperiaparts.modem_loaded_1 ${sony.modemswitcher.modem_name_1}
+    setprop vendor.xperiaparts.modem_snapshot 1
+
+# "keep": XperiaParts keeps the config the modem has loaded (restart prompt's "Not now", or
+# Follow the SIM off), in persist.sys.xperiaparts.modem0_keep_id
+on property:persist.sys.xperiaparts.modem0_mode=keep && property:persist.sys.xperiaparts.modem0_keep_id=*
+    setprop persist.vendor.somc.sim0 ${persist.sys.xperiaparts.modem0_keep_id}
 
 on property:persist.vendor.somc.cust.modem1=* && property:persist.sys.xperiaparts.modem1_mode=auto
     setprop persist.vendor.somc.sim1 ${persist.vendor.somc.cust.modem1}

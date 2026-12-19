@@ -93,3 +93,7 @@
 
 # Sony charge_service
 /(vendor|system/vendor)/bin/charge_service                      u:object_r:charge_service_exec:s0
+
+# Modem profile selection kept through data wipes
+/mnt/vendor/persist/modem_profile(/.*)?                         u:object_r:persist_modem_profile_file:s0
+/(vendor|system/vendor)/bin/init\.sony\.modem_profile\.sh       u:object_r:qti_init_shell_exec:s0

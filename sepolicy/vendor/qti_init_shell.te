@@ -1,3 +1,9 @@
 # init.qcom.post_boot.sh sets the LEDs' secure_mode permissions
 allow qti_init_shell { sysfs sysfs_leds }:file setattr;
 dontaudit qti_init_shell self:capability dac_override;
+
+# init.sony.modem_profile.sh: restore the modem profile selection after a data wipe
+allow qti_init_shell mnt_vendor_file:dir search;
+allow qti_init_shell persist_modem_profile_file:dir search;
+allow qti_init_shell persist_modem_profile_file:file r_file_perms;
+set_prop(qti_init_shell, cust_system_prop)

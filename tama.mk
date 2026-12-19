@@ -187,6 +187,7 @@ PRODUCT_PACKAGES += \
     init.qcom.sh \
     init.qcom.usb.rc \
     init.qcom.usb.sh \
+    init.sony.modem_profile.sh \
     init.recovery.qcom.rc \
     init.target.rc \
     qns.fstab \

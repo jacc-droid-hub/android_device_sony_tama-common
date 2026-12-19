@@ -19,3 +19,6 @@ allow vendor_init tad_block_device:lnk_file relabelto;
 # init.qcom.rc tunes the VM dirty ratios
 allow vendor_init proc_dirty:file w_file_perms;
 allow vendor_init proc_dirty_ratio:file w_file_perms;
+
+# init.qcom.rc copies sony.modemswitcher.modem_name_0 (the profile loaded at boot) for XperiaParts
+get_prop(vendor_init, sony_modemswitcher_prop)
