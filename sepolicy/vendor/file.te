@@ -42,3 +42,7 @@ type qns_data_file, file_type;
 
 # Socket
 type tad_socket, file_type;
+
+# Panel factory white balance (dsi_panel_driver/*cc)
+type sysfs_dsi_panel_cc, fs_type, sysfs_type;
+

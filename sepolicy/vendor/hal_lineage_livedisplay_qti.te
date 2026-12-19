@@ -1,0 +1,6 @@
+# Factory white balance of the panel: /sys/devices/dsi_panel_driver/{cc,srgb_cc,vivid_cc}
+allow hal_lineage_livedisplay_qti sysfs_dsi_panel_cc:file r_file_perms;
+
+# vendor.display.default_mode_applied: the composer's default mode at the end of boot replaces the
+# calibration, so apply it again after
+get_prop(hal_lineage_livedisplay_qti, vendor_display_prop)

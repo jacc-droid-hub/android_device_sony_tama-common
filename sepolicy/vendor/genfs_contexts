@@ -23,3 +23,8 @@ genfscon sysfs /devices/platform/soc/c440000.qcom,spmi/spmi-0/spmi0-02/c440000.q
 
 genfscon sysfs /devices/virtual/switch/lid/state                u:object_r:sysfs_switch_lid:s0
 
+
+# Panel factory white balance, read by LiveDisplay
+genfscon sysfs /devices/dsi_panel_driver/cc                     u:object_r:sysfs_dsi_panel_cc:s0
+genfscon sysfs /devices/dsi_panel_driver/srgb_cc                u:object_r:sysfs_dsi_panel_cc:s0
+genfscon sysfs /devices/dsi_panel_driver/vivid_cc               u:object_r:sysfs_dsi_panel_cc:s0
