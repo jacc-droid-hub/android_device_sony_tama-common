@@ -188,3 +188,10 @@ ro.camera.notify_nfc=1
 # IWLAN network service, which never answers, and the service state stays "radio off" (no data)
 persist.vendor.data.iwlan.enable=true
 ro.telephony.iwlan_operation_mode=legacy
+
+# XperiaParts battery mode: msm_performance caps per core, after yoshino's (msm8998), placed
+# on sdm845's power curve (power_profile.xml, energy per cycle). Cooler: the big cores stop at
+# 1996800, the last step before energy per cycle starts climbing. Battery saving: small cores
+# at 1516800 and big cores at 1612800, both in their efficient band.
+ro.vendor.xperiaparts.cpucap.cool=0:4294967295 1:4294967295 2:4294967295 3:4294967295 4:1996800 5:1996800 6:1996800 7:1996800
+ro.vendor.xperiaparts.cpucap.saver=0:1516800 1:1516800 2:1516800 3:1516800 4:1612800 5:1612800 6:1612800 7:1612800
