@@ -56,3 +56,8 @@ ro.config.zram=false
 # instead (Sony SIM detect, build-lineage base/telephony-sony-sim-detect.patch).
 ro.telephony.sony_sim_detect=true
 
+# Memory: the kernel low memory killer is off; lmkd kills through PSI (/proc/pressure/memory)
+# and picks victims by the framework's minfree levels, as on Pixel 3/4 with Android 10.
+ro.lmk.kill_heaviest_task=true
+ro.lmk.kill_timeout_ms=100
+ro.lmk.use_minfree_levels=true
