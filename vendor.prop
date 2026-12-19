@@ -183,3 +183,8 @@ ro.vendor.xperiaparts.aging.min_mv=4250
 
 # Pause NFC polling while the camera is open (CameraServiceProxy), as stock does on most Xperias
 ro.camera.notify_nfc=1
+
+# IWLAN (Wi-Fi calling) in legacy mode, as on stock. Without it the framework polls Qualcomm's
+# IWLAN network service, which never answers, and the service state stays "radio off" (no data)
+persist.vendor.data.iwlan.enable=true
+ro.telephony.iwlan_operation_mode=legacy
