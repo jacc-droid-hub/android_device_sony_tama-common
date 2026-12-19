@@ -5230,3 +5230,14 @@ esac
 misc_link=$(ls -l /dev/block/bootdevice/by-name/misc)
 real_path=${misc_link##*>}
 setprop persist.vendor.mmi.misc_dev_path $real_path
+
+# Keep the display and GPU interrupts on fixed big cores instead of letting msm_irqbalance move
+# them between cores (msm_irqbalance.conf ignores them: hwirq 115 MDSS/msm_drm, 332 kgsl), after
+# sony-msm89xx-development "Don't balance mdss or kgsl IRQs". Display on CPU 7, GPU on CPU 6.
+pin_irq() {
+    for irq in $(grep -E " $1\$" /proc/interrupts | cut -d: -f1); do
+        echo $2 > /proc/irq/${irq// /}/smp_affinity_list
+    done
+}
+pin_irq "(MDSS|msm_drm)" 7
+pin_irq "kgsl-3d0" 6

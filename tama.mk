@@ -445,3 +445,7 @@ PRODUCT_COPY_FILES += \
 
 # Cromite webview on microG (WITH_GMS=true) builds; vendor/cromite decides, see its Android.mk
 $(call inherit-product-if-exists, vendor/cromite/config.mk)
+
+# msm_irqbalance: stock config plus the display and GPU irqs, which the post_boot script pins
+PRODUCT_COPY_FILES += \
+    device/sony/tama-common/config/irqbalance/msm_irqbalance.conf:$(TARGET_COPY_OUT_VENDOR)/etc/msm_irqbalance.conf
