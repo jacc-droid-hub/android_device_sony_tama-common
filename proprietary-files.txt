@@ -1,4 +1,4 @@
-# Sony package version: 52.1.A.2.1
+# Sony package version: 52.1.A.3.137 (H8314)
 
 # ADSP
 vendor/bin/adsprpcd
@@ -79,24 +79,11 @@ vendor/lib/libspkrprot.so
 # Audio FX modules
 system/etc/permissions/audiosphere.xml
 system/framework/audiosphere.jar
-vendor/etc/sony_effect/clearphase_sp_param.bin
 vendor/etc/sony_effect/effect_params.data
 vendor/etc/sony_effect/sforce_param_arm.bin
 vendor/etc/sony_effect/sforce_param_qdsp.bin
 vendor/etc/sony_effect/xloud_param_arm.bin
 vendor/etc/sony_effect/xloud_param_qdsp.bin
-vendor/etc/sony_effect/znr_param_44k_MainCam.tbl
-vendor/etc/sony_effect/znr_param_44k_MainSubSemCam.tbl
-vendor/etc/sony_effect/znr_param_44k_MainSubSoiCam.tbl
-vendor/etc/sony_effect/znr_param_44k_NoCam.tbl
-vendor/etc/sony_effect/znr_param_44k_SubSemCam.tbl
-vendor/etc/sony_effect/znr_param_44k_SubSoiCam.tbl
-vendor/etc/sony_effect/znr_param_48k_MainCam.tbl
-vendor/etc/sony_effect/znr_param_48k_MainSubSemCam.tbl
-vendor/etc/sony_effect/znr_param_48k_MainSubSoiCam.tbl
-vendor/etc/sony_effect/znr_param_48k_NoCam.tbl
-vendor/etc/sony_effect/znr_param_48k_SubSemCam.tbl
-vendor/etc/sony_effect/znr_param_48k_SubSoiCam.tbl
 vendor/lib64/soundfx/libasphere.so
 vendor/lib64/soundfx/libqcbassboost.so
 vendor/lib64/soundfx/libqcreverb.so
@@ -448,10 +435,6 @@ vendor/lib/librs_adreno_sha1.so
 # Graphics (Adreno firmware)
 vendor/firmware/a630_gmu.bin
 vendor/firmware/a630_sqe.fw
-vendor/firmware/a630_zap.b00
-vendor/firmware/a630_zap.b01
-vendor/firmware/a630_zap.b02
-vendor/firmware/a630_zap.mdt
 
 # Graphics (Vulkan)
 vendor/lib64/hw/vulkan.sdm845.so
@@ -604,18 +587,11 @@ vendor/lib/vendor.qti.hardware.iop@2.0.so
 # IPA
 vendor/bin/ipacm-diag
 vendor/etc/init/ipa_fws.rc
-vendor/firmware/ipa_fws.b00
-vendor/firmware/ipa_fws.b01
-vendor/firmware/ipa_fws.b02
-vendor/firmware/ipa_fws.b03
-vendor/firmware/ipa_fws.b04
-vendor/firmware/ipa_fws.mdt
 
 # IRQ balance
 vendor/bin/msm_irqbalance
 
 # Key provision daemon
-vendor/bin/keyprovd
 vendor/lib/libQTEEConnector_vendor.so
 vendor/lib64/libQTEEConnector_vendor.so
 
@@ -675,7 +651,6 @@ vendor/lib64/libmm-color-convertor.so
 vendor/lib64/libmmosal_proprietary.so
 vendor/lib64/libmmparser_lite_proprietary.so
 vendor/lib64/libOmxVpp.so
-vendor/lib64/libpfter.so
 vendor/lib64/libswiqisettinghelper.so
 vendor/lib64/libswvdec.so
 vendor/lib64/libvppclient.so
@@ -696,7 +671,6 @@ vendor/lib/libOmxDsdDec.so
 vendor/lib/libOmxMux_proprietary.so
 vendor/lib/libOmxVideoDSMode.so
 vendor/lib/libOmxVpp.so
-vendor/lib/libpfter.so
 vendor/lib/libswiqisettinghelper.so
 vendor/lib/libswvdec.so
 vendor/lib/libvppclient.so
@@ -818,7 +792,9 @@ vendor/lib/vendor.qti.hardware.perf@2.0.so
 # Privapp permissions
 system/etc/permissions/privapp-permissions-com.qualcomm.location.xml
 system/etc/permissions/privapp-permissions-qti.xml
-system/etc/permissions/privapp-permissions-sony.xml
+# Pinned: from 52.1.A.3.49. The newer one lacks the hotword apps, which we keep in /system/priv-app
+# (stock moved them to /product); without it the phone does not boot.
+system/etc/permissions/privapp-permissions-sony.xml|e2ff98887298fde7e41475188a19b9942bd18531
 
 # QMI
 system/etc/permissions/qti_libpermissions.xml
@@ -984,7 +960,6 @@ vendor/radio/qcril_database/upgrade/4_version_update_ecc_table.sql
 vendor/radio/qcril_database/upgrade/5_version_update_ecc_table.sql
 
 # secd
-vendor/bin/hw/vendor.semc.hardware.secd@1.0-service
 vendor/etc/firmware/tzsuntory.b00
 vendor/etc/firmware/tzsuntory.b01
 vendor/etc/firmware/tzsuntory.b02
@@ -1017,7 +992,6 @@ vendor/bin/sct_service
 vendor/bin/hw/vendor.qti.hardware.sensorscalibrate@1.0-service
 vendor/bin/hw/android.hardware.sensors@2.0-service
 vendor/bin/sensors.qti
-vendor/bin/sscrpcd
 vendor/etc/init/vendor.qti.hardware.sensorscalibrate@1.0-service.rc
 vendor/etc/init/android.hardware.sensors@2.0-service.rc
 vendor/etc/permissions/vendor-qti-hardware-sensorscalibrate.xml
