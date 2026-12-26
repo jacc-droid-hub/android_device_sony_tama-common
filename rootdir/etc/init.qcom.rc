@@ -59,6 +59,9 @@ on early-init
     # Change reset behavior to warm reset
     write /sys/module/msm_rtb/parameters/enable 0
 
+    # Compile BPF programs (app system call filters, network rules) instead of interpreting them
+    write /proc/sys/net/core/bpf_jit_enable 1
+
     write /sys/devices/platform/soc/soc:fpc1145/uevent add
 
     # change the compression algorithm for zRAM
