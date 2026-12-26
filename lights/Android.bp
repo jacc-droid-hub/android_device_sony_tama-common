@@ -18,9 +18,10 @@ cc_binary {
     defaults: ["hidl_defaults"],
     name: "android.hardware.light@2.0-service.sony_sdm845",
     init_rc: ["android.hardware.light@2.0-service.sony_sdm845.rc"],
-    srcs: ["service.cpp", "Light.cpp"],
+    srcs: ["service.cpp", "Light.cpp", "ThermalLimitListener.cpp"],
     shared_libs: [
         "libbase",
+        "libcutils",
         "libhardware",
         "libhidlbase",
         "libhidltransport",

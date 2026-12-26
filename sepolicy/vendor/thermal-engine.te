@@ -5,3 +5,6 @@ get_prop(thermal-engine, hwservicemanager_prop)
 # Skin temperature (iio), kgsl and the virtual thermal sensors
 allow thermal-engine sysfs:dir r_dir_perms;
 allow thermal-engine sysfs:file r_file_perms;
+
+# Screen dimming when hot, handled by our light HAL
+unix_socket_connect(thermal-engine, illumination, hal_light_default)

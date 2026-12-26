@@ -43,6 +43,9 @@ class Light : public ILight {
     Return<Status> setLight(Type type, const LightState& state) override;
     Return<void> getSupportedTypes(getSupportedTypes_cb _hidl_cb) override;
 
+    // Highest backlight brightness (1-255) allowed while the phone is hot, 255 = no limit
+    void setThermalLimit(int limit);
+
   private:
     void handleBacklight(const LightState& state);
     void handleRgb(const LightState& state, size_t index);
@@ -50,6 +53,9 @@ class Light : public ILight {
     std::mutex mLock;
     std::unordered_map<Type, std::function<void(const LightState&)>> mLights;
     std::array<LightState, 3> mLightStates;
+    LightState mBacklightState = {};
+    bool mHasBacklightState = false;
+    int mThermalLimit = 255;
 };
 
 }  // namespace implementation

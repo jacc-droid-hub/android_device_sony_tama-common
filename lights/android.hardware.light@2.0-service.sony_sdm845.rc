@@ -32,5 +32,7 @@ service vendor.light-hal-2-0 /vendor/bin/hw/android.hardware.light@2.0-service.s
     class hal
     user system
     group system
+    # thermal-engine asks for a lower brightness here when the phone is hot
+    socket illumination stream 0660 system system
     # shutting off lights while powering-off
     shutdown critical

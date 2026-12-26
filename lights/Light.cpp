@@ -22,6 +22,7 @@
 #include "Light.h"
 #include <android-base/logging.h>
 #include <android-base/stringprintf.h>
+#include <algorithm>
 #include <fstream>
 
 namespace android {
@@ -63,11 +64,14 @@ Light::Light() {
 }
 
 void Light::handleBacklight(const LightState& state) {
+    mBacklightState = state;
+    mHasBacklightState = true;
+
     int maxBrightness = get("/sys/class/backlight/panel0-backlight/max_brightness", -1);
     if (maxBrightness < 0) {
         maxBrightness = 255;
     }
-    int sentBrightness = rgbToBrightness(state);
+    int sentBrightness = std::min(rgbToBrightness(state), mThermalLimit);
     int brightness = sentBrightness * maxBrightness / 255;
     LOG(DEBUG) << "Writing backlight brightness " << brightness
                << " (orig " << sentBrightness << ")";
@@ -172,6 +176,19 @@ Return<Status> Light::setLight(Type type, const LightState& state) {
     it->second(state);
 
     return Status::SUCCESS;
+}
+
+void Light::setThermalLimit(int limit) {
+    std::lock_guard<std::mutex> lock(mLock);
+
+    if (limit == mThermalLimit) {
+        return;
+    }
+    LOG(INFO) << "Thermal backlight limit " << mThermalLimit << " -> " << limit;
+    mThermalLimit = limit;
+    if (mHasBacklightState) {
+        handleBacklight(LightState(mBacklightState));
+    }
 }
 
 Return<void> Light::getSupportedTypes(getSupportedTypes_cb _hidl_cb) {
