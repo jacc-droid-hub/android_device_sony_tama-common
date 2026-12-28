@@ -1,0 +1,28 @@
+# The Japanese phones have a Sony NFC chip (CXD224x), the others an NXP one (PN553). libinit sets
+# ro.vendor.nfc.chip to the one the kernel found.
+
+service vendor.nfc_hal_service /vendor/bin/hw/android.hardware.nfc@1.2-service
+    class hal
+    user nfc
+    group nfc oem_2993
+    disabled
+
+service vendor.nfc_hal_cxd224x /vendor/bin/hw/android.hardware.nfc@1.2-service.cxd22xx
+    class hal
+    user nfc
+    group nfc
+    disabled
+
+# Sets up the CXD224x's power chip. It switches to the nfc user by itself.
+service vendor.snfcboot /vendor/bin/snfcboot
+    user root
+    group nfc
+    disabled
+    oneshot
+
+on early-boot && property:ro.vendor.nfc.chip=pn553
+    enable vendor.nfc_hal_service
+
+on early-boot && property:ro.vendor.nfc.chip=cxd224x
+    exec_start vendor.snfcboot
+    enable vendor.nfc_hal_cxd224x

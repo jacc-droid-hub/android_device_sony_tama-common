@@ -12,6 +12,7 @@ ro.vendor.semc.                 u:object_r:sony_prop:s0
 ro.vendor.sony.                 u:object_r:sony_prop:s0
 ro.semc.                        u:object_r:sony_prop:s0
 ro.nfc.port                     u:object_r:sony_prop:s0
+ro.vendor.nfc.chip              u:object_r:vendor_nfc_prop:s0
 persist.vendor.mlog_qmi.        u:object_r:vendor_radio_prop:s0
 vendor.cover_state              u:object_r:vendor_cover_state_prop:s0
 

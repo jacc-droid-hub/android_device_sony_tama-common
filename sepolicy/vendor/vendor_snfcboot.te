@@ -1,0 +1,8 @@
+# Sets up the Sony CXD224x NFC chip's power chip at boot (Japanese phones)
+type vendor_snfcboot, domain;
+type vendor_snfcboot_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(vendor_snfcboot)
+
+allow vendor_snfcboot nfc_device:chr_file rw_file_perms;
+allow vendor_snfcboot self:capability setuid;

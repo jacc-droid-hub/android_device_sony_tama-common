@@ -736,7 +736,6 @@ vendor/lib/rfsa/adsp/libhexagon_nn_skel.so
 
 # NFC
 vendor/bin/hw/android.hardware.nfc@1.2-service
-vendor/etc/init/android.hardware.nfc@1.2-service.rc
 vendor/lib64/ese_client.so
 vendor/lib64/ese_spi_nxp.so
 vendor/lib64/hal_libnfc.so
@@ -752,6 +751,17 @@ vendor/lib/nfc_nci_nxp.so
 vendor/lib/vendor.nxp.eventprocessor@1.0.so
 vendor/lib/vendor.nxp.nxpese@1.0.so
 vendor/lib/vendor.nxp.nxpnfc@1.0.so
+
+# NFC (Sony CXD224x, Japanese phones) - from SO-01L, version 52.1.B.0.422
+vendor/bin/hw/android.hardware.nfc@1.2-service.cxd22xx|05ae3cd5437fb01533e06b8119e00fd953e1cb86
+vendor/bin/snfcboot|ff27ffb67690fcb6ed07a767889af0204c0a3cc8
+vendor/etc/libnfc-cxd-224x02310011.conf|1454b787adea3fe6f062eb55d165b314323f49aa
+vendor/etc/libnfc-cxd22xx.conf|5571a4c9785edcc1138042f0c6ee0f140a91ad65
+vendor/firmware/cxd224x_firmware_ES1.1.bin|7a8e2408dbffca1f060605c09c6058ca365801f4
+
+# NFC (firmware for older CXD224x chips) - from SO-05K, version 52.0.B.9.316
+vendor/etc/libnfc-cxd-224x02010010.conf|ad1c5a0804d9d48a25e312094b361c53fb5a46d8
+vendor/firmware/cxd224x_firmware_ES1.0.bin|b18698ad122186d21cb0e32605415e94c99e83d7
 
 # Peripheral manager
 vendor/bin/pm-proxy

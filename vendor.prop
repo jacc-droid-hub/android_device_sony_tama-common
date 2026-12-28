@@ -136,7 +136,7 @@ ro.vendor.audio.soundtrigger.vop.adsp.level=10
 ro.vendor.audio.soundtrigger.training.level=60
 ro.vendor.audio.soundtrigger.hist.duration=1500
 
-# NFC: NXP PN553 on every tama phone (CONFIG_NFC_PN553_DEVICES)
+# NFC: NXP PN553 driver (the Japanese phones have a CXD224x, see init.nfc.rc)
 ro.vendor.nfc.ko=nxp_pn553_nfc
 
 # Perf
