@@ -53,6 +53,12 @@ function blob_fixup() {
         sed -i "s/\/system\/bin\/sony-modem-switcher/\/vendor\/bin\/sony-modem-switcher/" "${2}"
         sed -i -r 's/persist\.somc\.cust\.modem(0|1)/persist.vendor.somc.sim\1/' "${2}"
         ;;
+    vendor/etc/acdbdata/Sony_tama_Global_cal.acdb)
+        # Play music (app type 0x11130) through Qualcomm's SA+ chain (0x1000ffff) instead of
+        # Sony's (0x10002101). It has the equalizer, bass boost and virtualizer, and it is the
+        # only one the kernel lets them run on.
+        LC_ALL=C sed -i "s/\x30\x11\x01\x00\x01\x21\x00\x10/\x30\x11\x01\x00\xff\xff\x00\x10/" "${2}"
+        ;;
     vendor/lib/libcameralight.so)
         torch_150ma "${2}" 0x64e2 36 35 0x6550 00e0ffe746f2a810 44f6f010c0f20200
         ;;
