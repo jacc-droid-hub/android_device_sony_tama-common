@@ -53,7 +53,7 @@ ro.config.ksm=true
 ro.config.zram=false
 
 # The modem doesn't report SIM tray changes; telephony follows the kernel's sim_detect switch
-# instead (Sony SIM detect, build-lineage base/telephony-sony-sim-detect.patch).
+# instead (Sony SIM detect, build-lineage: telephony-sony-sim-detect).
 ro.telephony.sony_sim_detect=true
 
 # Memory: the kernel low memory killer is off; lmkd kills through PSI (/proc/pressure/memory)
